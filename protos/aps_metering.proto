@@ -1,0 +1,31 @@
+syntax = "proto3";
+package aps;
+option go_package = "../pb;pb";
+
+message MeteringInfo {
+    string ApplicationID = 1;
+    string Name = 2;
+    string ProjectID = 3;
+    string Creator = 4;
+    bytes Instances = 5;
+    string CreatedAt = 6;
+    optional string EndedAt = 7;
+    optional string LastPublishedAt = 8;
+}
+
+message UpdateMeteringInput {
+    string ApplicationID = 1;
+    optional string EndedAt = 2;
+    optional string LastPublishedAt = 3;
+}
+
+message ListMeteringsOutput {
+    int64 Count = 1;
+    repeated MeteringInfo Data = 2;
+}
+
+message DeleteMeteringInput {
+    string ApplicationID = 1;
+}
+
+message DeleteMeteringOutput {}

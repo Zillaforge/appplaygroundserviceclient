@@ -1,0 +1,83 @@
+syntax= "proto3";
+package aps;
+option go_package = "../pb;pb";
+import "google/protobuf/empty.proto";
+import "aps_common.proto";
+import "aps_project.proto";
+import "aps_module.proto";
+import "aps_module_category.proto";
+import "aps_module_acl.proto";
+import "aps_module_join_module_acl.proto";
+import "aps_application.proto";
+import "aps_instance.proto";
+import "aps_metering.proto";
+import "aps_app_credential.proto";
+
+service ProjectCRUDController {
+    rpc ListProjects(ListInput) returns (ListProjectsOutput){}
+    rpc CreateProject(ProjectInfo) returns (ProjectInfo){}
+    rpc GetProject(GetInput) returns (ProjectInfo){}
+    rpc DeleteProject(DeleteInput) returns (DeleteOutput){}
+    rpc SyncProjects(google.protobuf.Empty) returns(google.protobuf.Empty){}
+}
+
+service ModuleCRUDController {
+    rpc ListModules(ListWithLanguageInput) returns (ListModulesOutput){}
+    rpc CreateModule(ModuleInfo) returns (ModuleDetail){}
+    rpc GetModule(GetWithLanguageInput) returns (ModuleDetail){}
+    rpc UpdateModule(UpdateModuleInput) returns (ModuleDetail){}
+    rpc DeleteModule(DeleteInput) returns (DeleteOutput){}
+}
+
+service ModuleCategoryCRUDController {
+    rpc ListModuleCategories(ListInput) returns (ListModuleCategoriesOutput){}
+    rpc CreateModuleCategory(ModuleCategoryInfo) returns (ModuleCategoryInfo){}
+    rpc GetModuleCategory(GetInput) returns (ModuleCategoryInfo){}
+    rpc UpdateModuleCategory(UpdateModuleCategoryInput) returns (ModuleCategoryInfo){}
+    rpc DeleteModuleCategory(DeleteInput) returns (DeleteOutput){}
+}
+
+service ModuleAclCRUDController {
+    rpc ListModuleAcls(ListInput) returns (ListModuleAclsOutput){}
+    rpc CreateModuleAclBatch(ModuleAclBatchInfo) returns (ModuleAclBatchInfo){}
+    rpc GetModuleAcl(GetInput) returns (ModuleAclInfo){}
+    rpc DeleteModuleAcl(DeleteInput) returns (DeleteOutput){}
+}
+
+service ModuleJoinModuleAclCRUDController {
+    rpc ListModuleJoinModuleAcls(ListModuleJoinModuleAclsInput) returns (ListModuleJoinModuleAclsOutput){}
+}
+
+service ApplicationCRUDController {
+    rpc ListApplications(ListWithLanguageInput) returns (ListApplicationsOutput){}
+    rpc CreateApplication(CreateApplicationInput) returns (ApplicationDetail){}
+    rpc GetApplication(GetWithLanguageInput) returns (ApplicationDetail){}
+    rpc UpdateApplication(UpdateApplicationInput) returns (ApplicationDetail){}
+    rpc DeleteApplication(DeleteApplicationInput) returns (DeleteOutput){}
+    rpc GetAppLogs(GetAppLogsInput) returns (GetAppLogsOutput){}
+}
+
+service InstanceCRUDController {
+    rpc ListInstances(ListInput) returns (ListInstancesOutput){}
+    rpc CreateInstance(InstanceInfo) returns (InstanceDetail){}
+    rpc GetInstance(GetInput) returns (InstanceDetail){}
+    rpc UpdateInstance(UpdateInstanceInput) returns (InstanceDetail){}
+    rpc DeleteInstance(DeleteInput) returns (DeleteOutput){}
+    rpc AssociateFloatingIP(UpdateFIPInput) returns (InstanceDetail){}
+    rpc DisassociateFloatingIP(UpdateFIPInput) returns (InstanceDetail){}
+}
+
+service MeteringCRUDController {
+    rpc ListMeterings(ListInput) returns (ListMeteringsOutput){}
+    rpc UpdateMetering(UpdateMeteringInput) returns (MeteringInfo){}
+    rpc GetMetering(GetInput) returns (MeteringInfo){}
+    rpc DeleteMetering(DeleteMeteringInput) returns (DeleteMeteringOutput){}
+    rpc CreateMetering(MeteringInfo) returns (MeteringInfo) {}
+}
+
+service AppCredentialCRUDController {
+    rpc ListAppCredentials(ListInput) returns (ListAppCredentialsOutput){}
+    rpc CreateAppCredential(AppCredentialInfo) returns (AppCredentialInfo){}
+    rpc GetAppCredential(GetAppCredentialInput) returns (AppCredentialInfo){}
+    rpc DeleteAppCredential(DeleteInput) returns (DeleteOutput){}
+}

@@ -1,0 +1,14 @@
+syntax = "proto3";
+package aps;
+option go_package = "../pb;pb";
+
+message ProjectInfo {
+    string ID = 1;
+    string CreatedAt = 2;
+	string UpdatedAt = 3;
+}
+
+message ListProjectsOutput {
+    int64 Count = 1;
+    repeated ProjectInfo Data = 2;
+}

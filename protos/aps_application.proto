@@ -1,0 +1,45 @@
+syntax = "proto3";
+package aps;
+option go_package = "../pb;pb";
+import "aps_common.proto";
+
+message ApplicationDetail {
+    ApplicationInfo Application = 1;
+    ModuleCategoryInfo ModuleCategory = 2;
+    ModuleInfo Module = 3;
+}
+
+message UpdateApplicationInput {
+    string ID = 1;
+    optional string Name = 2;
+    optional string Description = 3;
+    optional string State = 4;
+    optional bytes Answers = 5;
+    optional string Namespace = 6;
+    string UpdaterID = 7;
+    optional bool Shiftable = 8;
+    string Language = 9;
+}
+
+message ListApplicationsOutput {
+    int64 Count = 1;
+    repeated ApplicationDetail Data = 2;
+}
+
+message CreateApplicationInput {
+    ApplicationInfo Application = 1;
+    bool UnderReview = 2;
+}
+
+message GetAppLogsInput {
+    string ApplicationID = 1;
+}
+
+message GetAppLogsOutput {
+    string Logs = 1;
+}
+
+message DeleteApplicationInput {
+    repeated string Where = 1;
+    bool AsyncDestroy = 2;
+}

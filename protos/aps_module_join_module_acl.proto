@@ -1,0 +1,37 @@
+syntax = "proto3";
+package aps;
+option go_package = "../pb;pb";
+
+message ModuleJoinModuleAclInfo {
+    string ModuleCategoryID = 1;
+    string ModuleCategoryName = 2;
+    string ModuleCategoryDescription = 3;
+    string ModuleCategoryCreatorID = 4;
+    string ModuleID = 5;
+    string ModuleName = 6;
+    string ModuleDescription = 7;
+    bytes Questions = 8;
+    string Location = 9;
+    string State = 10;
+    bool Public = 11;
+    string ModuleCreatorID = 12;
+    string ModuleAclID = 13;
+    string AllowProjectID = 14;
+    string ModuleCategoryCreatedAt = 15;
+    string ModuleCategoryUpdatedAt = 16;
+    string ModuleCreatedAt = 17;
+    string ModuleUpdatedAt = 18;
+}
+
+message ListModuleJoinModuleAclsInput {
+    int32 Limit = 1;
+    int32 Offset = 2;
+    repeated string Where = 3;
+    optional string ProjectID = 4;
+    string Language = 5;
+}
+
+message ListModuleJoinModuleAclsOutput {
+    int64 Count = 1;
+    repeated ModuleJoinModuleAclInfo Data = 2;
+}

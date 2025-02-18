@@ -1,0 +1,38 @@
+syntax = "proto3";
+package aps;
+option go_package = "../pb;pb";
+import "aps_common.proto";
+
+message InstanceInfo {
+    string ID = 1;
+    string Name = 2;
+    string ApplicationID = 3;
+    string ReferenceID = 4;
+    bytes Extra = 5;
+    string CreatedAt = 6;
+    string UpdatedAt = 7;
+    string ProjectID = 8;
+    string FloatingIPID = 9;
+    string FloatingIPAddress = 10;
+}
+
+message InstanceDetail {
+    InstanceInfo Instance = 1;
+    ApplicationInfo Application = 2;
+}
+
+message UpdateInstanceInput {
+    string ID = 1;
+    optional string Name = 2;
+    optional bytes Extra = 3;
+}
+
+message ListInstancesOutput {
+    int64 Count = 1;
+    repeated InstanceDetail Data = 2;
+}
+
+message UpdateFIPInput {
+    string ID = 1;
+    string FloatingIPID = 2;
+}

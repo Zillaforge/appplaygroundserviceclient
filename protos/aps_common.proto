@@ -1,0 +1,73 @@
+syntax = "proto3";
+package aps;
+option go_package = "../pb;pb";
+
+message ListInput {
+    int32 Limit = 1;
+    int32 Offset = 2;
+    repeated string Where = 3;
+}
+
+message GetInput {
+    string ID = 1;
+}
+
+message GetWithLanguageInput {
+    string ID = 1;
+    string Language = 2;
+}
+
+message ListWithLanguageInput {
+    int32 Limit = 1;
+    int32 Offset = 2;
+    repeated string Where = 3;
+    string Language = 4;
+}
+
+message DeleteInput {
+    repeated string Where = 1;
+}
+
+message DeleteOutput {
+    repeated string ID = 1;
+}
+
+message ModuleCategoryInfo {
+    string ID = 1;
+    string Name = 2;
+    string Description = 3;
+    string CreatorID = 4;
+    string CreatedAt = 5;
+    string UpdatedAt = 6;
+}
+
+message ModuleInfo {
+    string ID = 1;
+    string Name = 2;
+    string Description = 3;
+    string ModuleCategoryID = 4;
+    bytes Questions = 5;
+    string Location = 6;
+    string State = 7;
+    bool Public = 8;
+    string CreatorID = 9;
+    string CreatedAt = 10;
+    string UpdatedAt = 11;
+}
+
+message ApplicationInfo {
+    string ID = 1;
+    string Name = 2;
+    string Description = 3;
+    string ModuleID = 4;
+    string State = 5;
+    bytes Answers = 6;
+    string Namespace = 7;
+    string ProjectID = 8;
+    string CreatorID = 9;
+    string UpdaterID = 10;
+    string CreatedAt = 11;
+    string UpdatedAt = 12;
+    bool Shiftable = 13;
+    string Language = 14;
+}

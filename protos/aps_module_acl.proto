@@ -1,0 +1,18 @@
+syntax = "proto3";
+package aps;
+option go_package = "../pb;pb";
+
+message ModuleAclInfo {
+    string ID = 1;
+    string ModuleID = 2;
+    string ProjectID = 3;
+}
+
+message ModuleAclBatchInfo {
+    repeated ModuleAclInfo Data = 1;
+}
+
+message ListModuleAclsOutput {
+    int64 Count = 1;
+    repeated ModuleAclInfo Data = 2;
+}
