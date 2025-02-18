@@ -2,7 +2,7 @@ INPUT_FOLDER ?= protos
 OUPUT_FOLDER ?= pb
 PROTOVERSION ?= 5.28.0
 OWNER ?= ociscloud
-PREVERSION ?= 0.0.2
+PREVERSION ?= 0.0.4
 VERSION ?= $(shell cat VERSION)
 PWD := $(shell pwd)
 

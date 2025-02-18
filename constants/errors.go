@@ -70,14 +70,24 @@ const (
 	GRPCApplicationInUseErrMsg         = "application already in use"
 	GRPCApplicationIsProcessingErrCode = 14060003
 	GRPCApplicationIsProcesingErrMsg   = "application is processing"
+	GRPCQuizModuleErrCode              = 14060004
+	GRPCQuizModuleErrMsg               = "quiz module error: [%s]"
 
 	// 1407xxxx: Instance
-	GRPCInstanceExistErrCode    = 14070000
-	GRPCInstanceExistErrMsg     = "instance exist"
-	GRPCInstanceNotFoundErrCode = 14070001
-	GRPCInstanceNotFoundErrMsg  = "instance not found"
-	GRPCPortIDNotFoundErrCode   = 14070002
-	GRPCPortIDNotFoundErrMsg    = "port id not found"
+	GRPCInstanceExistErrCode         = 14070000
+	GRPCInstanceExistErrMsg          = "instance exist"
+	GRPCInstanceNotFoundErrCode      = 14070001
+	GRPCInstanceNotFoundErrMsg       = "instance not found"
+	GRPCPortIDNotFoundErrCode        = 14070002
+	GRPCPortIDNotFoundErrMsg         = "port id not found"
+	GRPCFloatingIPNotFoundErrCode    = 14070003
+	GRPCFloatingIPNotFoundErrMsg     = "floating ip not found"
+	GRPCInstanceAlreadyHasFIPErrCode = 14070004
+	GRPCInstanceAlreadyHasFIErrMsg   = "instance already has floating ip"
+	GRPCFIPCannotBeUseErrCode        = 14070005
+	GRPCFIPCannotBeUseErrMsg         = "floating ip can not be use"
+	GRPCInstanceHasNoFIPErrCode      = 14070006
+	GRPCInstanceHasNoFIErrMsg        = "instance has no floating ip"
 
 	// 1408xxxx: Metering
 	GRPCMeteringNotFoundErrCode = 14080000
@@ -151,6 +161,8 @@ var (
 	GRPCApplicationInUseErr = tkErr.Error(GRPCApplicationInUseErrCode, GRPCApplicationInUseErrMsg)
 	// 14060003(application is processing)
 	GRPCApplicationIsProcessingErr = tkErr.Error(GRPCApplicationIsProcessingErrCode, GRPCApplicationIsProcesingErrMsg)
+	// 14060004(quiz module error) ex. quiz module error: [flavor (3fe78aca-3ac7-4051-a1f0-5baf3d20443f) not found]
+	GRPCQuizModuleErr = tkErr.Error(GRPCQuizModuleErrCode, GRPCQuizModuleErrMsg)
 
 	// 14070000(instance exist)
 	GRPCInstanceExistErr = tkErr.Error(GRPCInstanceExistErrCode, GRPCInstanceExistErrMsg)
@@ -158,6 +170,14 @@ var (
 	GRPCInstanceNotFoundErr = tkErr.Error(GRPCInstanceNotFoundErrCode, GRPCInstanceNotFoundErrMsg)
 	// 14070002(port id not found)
 	GRPCPortIDNotFoundErr = tkErr.Error(GRPCPortIDNotFoundErrCode, GRPCPortIDNotFoundErrMsg)
+	// 14070003(floating ip not found)
+	GRPCFloatingIPNotFoundErr = tkErr.Error(GRPCFloatingIPNotFoundErrCode, GRPCFloatingIPNotFoundErrMsg)
+	// 14070004(instance already has floating ip)
+	GRPCInstanceAlreadyHasFIPErr = tkErr.Error(GRPCInstanceAlreadyHasFIPErrCode, GRPCInstanceAlreadyHasFIErrMsg)
+	// 14070005(floating ip can not be use)
+	GRPCFIPCannotBeUseErr = tkErr.Error(GRPCFIPCannotBeUseErrCode, GRPCFIPCannotBeUseErrMsg)
+	// 14070006(instance has no floating ip)
+	GRPCInstanceHasNoFIPErr = tkErr.Error(GRPCInstanceHasNoFIPErrCode, GRPCInstanceHasNoFIErrMsg)
 
 	// 14080000(metering not found)
 	GRPCMeteringNotFoundErr = tkErr.Error(GRPCMeteringNotFoundErrCode, GRPCMeteringNotFoundErrMsg)

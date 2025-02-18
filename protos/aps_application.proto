@@ -19,6 +19,7 @@ message UpdateApplicationInput {
     string UpdaterID = 7;
     optional bool Shiftable = 8;
     string Language = 9;
+    optional bytes Extra = 10;
 }
 
 message ListApplicationsOutput {

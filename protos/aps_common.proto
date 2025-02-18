@@ -70,4 +70,5 @@ message ApplicationInfo {
     string UpdatedAt = 12;
     bool Shiftable = 13;
     string Language = 14;
+    bytes Extra = 15;
 }
