@@ -10,8 +10,8 @@ import (
 	"google.golang.org/grpc/connectivity"
 	"google.golang.org/grpc/credentials"
 	"google.golang.org/grpc/credentials/insecure"
-	"pegasus-cloud.com/aes/appplaygroundserviceclient/utility"
-	"pegasus-cloud.com/aes/toolkits/tracer"
+	"github.com/Zillaforge/appplaygroundserviceclient/utility"
+	"github.com/Zillaforge/toolkits/tracer"
 )
 
 var _ ClientFuncs = (*PoolHandler)(nil)

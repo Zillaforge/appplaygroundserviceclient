@@ -3,8 +3,8 @@ package aps
 import (
 	"context"
 
-	"pegasus-cloud.com/aes/appplaygroundserviceclient/pb"
-	"pegasus-cloud.com/aes/appplaygroundserviceclient/utility"
+	"github.com/Zillaforge/appplaygroundserviceclient/pb"
+	"github.com/Zillaforge/appplaygroundserviceclient/utility"
 )
 
 func deleteModuleAcl(c client, input *pb.DeleteInput, ctxs ...context.Context) (output *pb.DeleteOutput, err error) {

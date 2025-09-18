@@ -1,13 +1,13 @@
-module pegasus-cloud.com/aes/appplaygroundserviceclient
+module github.com/Zillaforge/appplaygroundserviceclient
 
 go 1.22.4
 
 require (
+	github.com/Zillaforge/toolkits v0.4.5
 	github.com/gin-gonic/gin v1.10.0
 	go.uber.org/zap v1.27.0
 	google.golang.org/grpc v1.69.2
 	google.golang.org/protobuf v1.36.2
-	pegasus-cloud.com/aes/toolkits v0.4.5
 )
 
 require (

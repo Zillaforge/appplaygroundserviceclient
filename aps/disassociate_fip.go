@@ -3,8 +3,8 @@ package aps
 import (
 	"context"
 
-	"pegasus-cloud.com/aes/appplaygroundserviceclient/pb"
-	"pegasus-cloud.com/aes/appplaygroundserviceclient/utility"
+	"github.com/Zillaforge/appplaygroundserviceclient/pb"
+	"github.com/Zillaforge/appplaygroundserviceclient/utility"
 )
 
 func disassociateFloatingIP(c client, input *pb.UpdateFIPInput, ctxs ...context.Context) (output *pb.InstanceDetail, err error) {

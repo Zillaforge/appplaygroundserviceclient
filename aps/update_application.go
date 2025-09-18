@@ -3,8 +3,8 @@ package aps
 import (
 	"context"
 
-	"pegasus-cloud.com/aes/appplaygroundserviceclient/pb"
-	"pegasus-cloud.com/aes/appplaygroundserviceclient/utility"
+	"github.com/Zillaforge/appplaygroundserviceclient/pb"
+	"github.com/Zillaforge/appplaygroundserviceclient/utility"
 )
 
 func updateApplication(c client, input *pb.UpdateApplicationInput, ctxs ...context.Context) (output *pb.ApplicationDetail, err error) {

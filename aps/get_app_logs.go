@@ -3,8 +3,8 @@ package aps
 import (
 	"context"
 
-	"pegasus-cloud.com/aes/appplaygroundserviceclient/pb"
-	"pegasus-cloud.com/aes/appplaygroundserviceclient/utility"
+	"github.com/Zillaforge/appplaygroundserviceclient/pb"
+	"github.com/Zillaforge/appplaygroundserviceclient/utility"
 )
 
 func getAppLogs(c client, input *pb.GetAppLogsInput, ctxs ...context.Context) (output *pb.GetAppLogsOutput, err error) {

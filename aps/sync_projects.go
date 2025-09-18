@@ -4,8 +4,8 @@ import (
 	"context"
 
 	"google.golang.org/protobuf/types/known/emptypb"
-	"pegasus-cloud.com/aes/appplaygroundserviceclient/pb"
-	"pegasus-cloud.com/aes/appplaygroundserviceclient/utility"
+	"github.com/Zillaforge/appplaygroundserviceclient/pb"
+	"github.com/Zillaforge/appplaygroundserviceclient/utility"
 )
 
 func syncProjects(c client, ctxs ...context.Context) (err error) {
